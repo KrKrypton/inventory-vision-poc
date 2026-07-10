@@ -1,0 +1,43 @@
+---
+interface Service {
+  icon?: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  label?: string;
+  title?: string;
+  services?: Service[];
+}
+
+const {
+  label = '02',
+  title = 'Servicios',
+  services = [
+    { title: 'Diseño web', description: 'Creamos experiencias visuales únicas y memorables.' },
+    { title: 'Desarrollo', description: 'Implementamos soluciones técnicas robusto.' },
+    { title: 'SEO', description: 'Optimizamos para motores de búsqueda.' }
+  ]
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">{label}</span>
+      <h2 class="section-title">{title}</h2>
+    </div>
+    <div class="services-grid">
+      {services.map((service) => (
+        <article class="service-card card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

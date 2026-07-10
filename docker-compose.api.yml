@@ -1,0 +1,9 @@
+services:
+  inventario-api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - POC_MOCK=1
+      - CORS_ORIGINS=*
+    restart: unless-stopped

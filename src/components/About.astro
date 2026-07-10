@@ -1,0 +1,39 @@
+---
+interface Props {
+  label?: string;
+  title?: string;
+  paragraphs?: string[];
+  stats?: Array<{number: string; text: string}>;
+}
+
+const {
+  label = '01',
+  title = 'Sobre nosotros',
+  paragraphs = [],
+  stats = []
+} = Astro.props;
+---
+
+<section class="section section-gray">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">{label}</span>
+      <h2 class="section-title">{title}</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        {paragraphs.map((p) => <p set:html={p} />)}
+      </div>
+      {stats.length > 0 && (
+        <div class="about-stats">
+          {stats.map((stat) => (
+            <div class="stat-card">
+              <span class="stat-number">{stat.number}</span>
+              <span class="stat-text">{stat.text}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

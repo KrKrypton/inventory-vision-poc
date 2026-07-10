@@ -1,0 +1,29 @@
+{
+  "name": "@cng/inventario-poc",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "PoC Inventario — viewfinder IA + inferencia LAN",
+  "scripts": {
+    "dev": "rm -rf .astro && astro dev",
+    "dev:lan": "DEV_HTTPS=1 rm -rf .astro && astro dev",
+    "build": "astro build && npm run postbuild",
+    "preview": "astro preview",
+    "start": "astro preview",
+    "postbuild": "node scripts/postbuild.js",
+    "optimize": "node scripts/motor-run.mjs run-tool image-optimizer .",
+    "validate": "node scripts/motor-run.mjs validate-project .",
+    "api:up": "docker compose -f docker-compose.api.yml up --build",
+    "api:down": "docker compose -f docker-compose.api.yml down",
+    "api:dev": "bash scripts/api-dev.sh",
+    "api:install": "bash -c 'cd api && python3 -m venv .venv && .venv/bin/pip install -r requirements-mock.txt'",
+    "impeccable:init": "node scripts/motor-run.mjs impeccable init inventario-poc",
+    "impeccable:context": "node scripts/motor-run.mjs impeccable context inventario-poc",
+    "impeccable:detect": "node scripts/motor-run.mjs impeccable detect inventario-poc",
+    "legacy:status": "node scripts/motor-run.mjs workflow legacy-convert status inventario-poc",
+    "legacy:analyze": "node scripts/motor-run.mjs workflow legacy-convert analyze inventario-poc"
+  },
+  "dependencies": {
+    "astro": "^6.1.9"
+  },
+  "private": true
+}

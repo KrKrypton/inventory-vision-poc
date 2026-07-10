@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  gray?: boolean;
+  label?: string;
+  title?: string;
+}
+
+const { id, gray = false, label, title } = Astro.props;
+
+const sectionClass = `section${gray ? ' section-gray' : ''}`;
+---
+
+<section id={id} class={sectionClass}>
+  <div class="section-container">
+    {(label || title) && (
+      <div class="section-header">
+        {label && <span class="section-label">{label}</span>}
+        {title && <h2 class="section-title">{title}</h2>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

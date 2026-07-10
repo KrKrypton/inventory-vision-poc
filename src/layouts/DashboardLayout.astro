@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DashboardHeader from '../components/dashboard/DashboardHeader.astro';
+import Sidebar from '../components/dashboard/Sidebar.astro';
+import '../styles/core-design.css';
+import '../styles/styles.css';
+
+interface Props {
+  title?: string;
+  userName?: string;
+}
+
+const { title = 'Dashboard', userName = 'Administrador' } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="dashboard-layout">
+    <Sidebar />
+    <div class="dashboard-main">
+      <DashboardHeader title={title} userName={userName} />
+      <main class="dashboard-content">
+        <slot />
+      </main>
+    </div>
+  </div>
+</BaseLayout>

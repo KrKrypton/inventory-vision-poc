@@ -1,0 +1,48 @@
+---
+const navItems = [
+  { href: '/dashboard', label: 'Dashboard', icon: '◫' },
+  { href: '/products', label: 'Productos', icon: '📦' },
+  { href: '/categories', label: 'Categorías', icon: '🏷️' },
+  { href: '/suppliers', label: 'Proveedores', icon: '🚚' },
+  { href: '/reports', label: 'Reportes', icon: '📊' },
+  { href: '/settings', label: 'Configuración', icon: '⚙' }
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Inventario</span>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <nav class="sidebar-nav">
+    {navItems.map(item => (
+      <a href={item.href} class:list={['sidebar-link', { active: currentPath === item.href }]}>
+        <span class="sidebar-icon">{item.icon}</span>
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </nav>
+</aside>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebarClose = document.getElementById('sidebarClose');
+  const sidebar = document.getElementById('sidebar');
+
+  menuToggle?.addEventListener('click', () => sidebar?.classList.add('open'));
+  sidebarClose?.addEventListener('click', () => sidebar?.classList.remove('open'));
+</script>

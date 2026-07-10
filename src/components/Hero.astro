@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  subtitle?: string;
+  ctaPrimaryText?: string;
+  ctaPrimaryUrl?: string;
+  ctaSecondaryText?: string;
+  ctaSecondaryUrl?: string;
+}
+
+const {
+  label = 'Diseño & Desarrollo',
+  title,
+  subtitle = '',
+  ctaPrimaryText = 'Comenzar proyecto',
+  ctaPrimaryUrl = '/contacto',
+  ctaSecondaryText = 'Ver servicios',
+  ctaSecondaryUrl = '/servicios'
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">{label}</span>
+    <h1 class="hero-title">{title}</h1>
+    {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+    <div class="hero-actions">
+      <a href={ctaPrimaryUrl} class="btn-primary">{ctaPrimaryText}</a>
+      <a href={ctaSecondaryUrl} class="btn-outline">{ctaSecondaryText}</a>
+    </div>
+  </div>
+</section>

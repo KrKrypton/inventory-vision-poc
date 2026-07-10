@@ -1,0 +1,30 @@
+services:
+  inventario-api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.server
+    environment:
+      POC_MOCK: ${POC_MOCK:-1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    restart: unless-stopped
+    networks:
+      - inventario
+
+  inventario-web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    ports:
+      - "${INVENTARIO_HTTP_PORT:-8080}:8080"
+      - "${INVENTARIO_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - inventario-api
+    restart: unless-stopped
+    networks:
+      - inventario
+
+networks:
+  inventario:
+    driver: bridge

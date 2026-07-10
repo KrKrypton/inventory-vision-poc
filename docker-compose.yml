@@ -1,0 +1,26 @@
+services:
+  astro_app:
+    build: .
+    ports:
+      # DEV_PORT se inyecta desde el .env
+      - "${DEV_PORT:-4321}:${DEV_PORT:-4321}"
+    volumes:
+      # Sincronización en tiempo real para desarrollo
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - HOST=0.0.0.0
+      - DEV_PORT=${DEV_PORT:-4321}
+    command: npm run dev
+    depends_on:
+      - inventario-api
+
+  inventario-api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - POC_MOCK=${POC_MOCK:-1}
+      - CORS_ORIGINS=*
+    restart: unless-stopped

@@ -1,0 +1,25 @@
+{
+  "slug": "inventario-poc",
+  "kind": "web",
+  "devRoot": ".",
+  "templateType": "web",
+  "stack": [
+    {
+      "id": "web",
+      "label": "Frontend Astro",
+      "cwd": ".",
+      "command": "npm run dev",
+      "portEnv": "DEV_PORT",
+      "defaultPort": 4322
+    },
+    {
+      "id": "api",
+      "label": "API mock (uvicorn)",
+      "cwd": ".",
+      "command": "npm run api:dev",
+      "defaultPort": 8000
+    }
+  ],
+  "createdAt": "2026-06-23T06:34:07.710Z",
+  "updatedAt": "2026-06-23T06:34:07.710Z"
+}

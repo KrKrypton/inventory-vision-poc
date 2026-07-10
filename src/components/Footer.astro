@@ -1,0 +1,20 @@
+---
+interface Props {
+  companyName?: string;
+  location?: string;
+  year?: number;
+}
+
+const { 
+  companyName = 'Tu Empresa', 
+  location = '',
+  year = new Date().getFullYear() 
+} = Astro.props;
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; {year} {companyName}. Todos los derechos reservados.</span>
+    {location && <span>{location}</span>}
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  value: string | number;
+  trend?: string;
+  trendUp?: boolean;
+  icon: string;
+}
+
+const { label, value, trend, trendUp = true, icon } = Astro.props;
+---
+
+<div class="stat-card">
+  <div class="stat-icon">{icon}</div>
+  <div class="stat-content">
+    <span class="stat-label">{label}</span>
+    <span class="stat-value">{value}</span>
+    {trend && (
+      <span class:list={['stat-trend', { up: trendUp, down: !trendUp }]}>
+        {trendUp ? '↑' : '↓'} {trend}
+      </span>
+    )}
+  </div>
+</div>

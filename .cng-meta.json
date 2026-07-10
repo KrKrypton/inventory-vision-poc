@@ -1,0 +1,8 @@
+{
+  "templateType": "web",
+  "templateVersion": "2.0.0",
+  "generator": "constructor-cng",
+  "defaultDevPort": 4322,
+  "generatedAt": "2026-06-16T13:48:46-05:00",
+  "projectName": "inventario-poc"
+}

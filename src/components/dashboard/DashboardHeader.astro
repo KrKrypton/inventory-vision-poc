@@ -1,0 +1,46 @@
+---
+interface Props {
+  title?: string;
+  userName?: string;
+}
+
+const { title = 'Dashboard', userName = 'Admin' } = Astro.props;
+---
+
+<header class="dashboard-header">
+  <div class="header-left">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <h1 class="header-title">{title}</h1>
+  </div>
+  <div class="header-right">
+    <div class="header-time" id="currentTime"></div>
+    <div class="header-user">
+      <div class="user-avatar">{userName.charAt(0)}</div>
+      <span class="user-name">{userName}</span>
+    </div>
+  </div>
+</header>
+
+<script>
+  function updateTime() {
+    const el = document.getElementById('currentTime');
+    if (el) {
+      const now = new Date();
+      el.textContent = now.toLocaleString('es-CO', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+</script>
